@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="Tara-Hosp-Icon.png">
+  <title>Emergency & Trauma | TARA Multispeciality & Children's Hospital</title>
+  <link href="https://cdn.jsdelivr.net/npm/@qpokychuk/gilroy@1.0.2/index.min.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { tara: { primary: '#13918c', secondary: '#f5812b', dark: '#166765', light: '#f0fafa', orange: '#fff6ee' } },
+          fontFamily: { display: ['Gilroy', 'sans-serif'], body: ['Gilroy', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Gilroy', sans-serif; color: #0f172a; overflow-x: hidden; }
+    @keyframes marquee { 0% { transform: translateX(0) } 100% { transform: translateX(-50%) } }
+        .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-track span {
+      flex-shrink: 0;
+    }
+    .reveal { opacity: 0; transform: translateY(40px); transition: all .7s cubic-bezier(.25, .46, .45, .94); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .header-solid { background: rgba(255, 255, 255, 0.97) !important; backdrop-filter: blur(12px) !important; box-shadow: 0 2px 24px rgba(0, 0, 0, 0.08) !important; }
+    .header-solid .nav-link { color: #0f172a !important; }
+    .header-solid .logo-text { color: #166765 !important; }
+    .header-solid .header-cta { background: #13918c !important; color: #fff !important; }
+    .mega-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(20px); width: calc(100vw - 40px); max-width: 1200px; background: white; opacity: 0; visibility: hidden; transition: all 0.3s ease; box-shadow: 0 20px 40px rgba(0,0,0,0.1); border: 1px solid #f1f5f9; border-radius: 24px; z-index: 50; overflow: hidden; }
+    .group:hover .mega-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .mega-link { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; transition: all 0.2s ease; }
+    .mega-link:hover { background: #f0fafa; transform: translateX(4px); }
+    .mega-link span.icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: #f0fafa; color: #13918c; }
+    .mega-link:hover span.icon { background: #13918c; color: white; }
+    .mobile-menu { transform: translateX(100%); transition: transform .4s cubic-bezier(.25, .46, .45, .94); }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-sub-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; background: rgba(255,255,255,0.05); width: 100%; display: flex; flex-direction: column; align-items: center; }
+    .mobile-sub-menu.active { max-height: 1000px; padding: 10px 0; }
+    .hero-banner { background: linear-gradient(135deg, #166765 0%, #13918c 100%); position: relative; padding: 120px 0 80px; }
+    .hero-banner::before { content: ''; position: absolute; inset: 0; background: url('https://www.transparenttextures.com/patterns/cubes.png'); opacity: 0.1; }
+    .feature-card { transition: all 0.3s ease; }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(19, 145, 140, 0.1); }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #13918c; border-radius: 4px; }
+  </style>
+</head>
+<body class="font-body antialiased">
+      <div id="topbar" class="bg-[#f5812b] text-white text-xs md:text-sm py-2 overflow-hidden relative z-50">
+    <div class="marquee-track">
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:bullhorn-outline" data-width="16"></span> Bringing Advanced Healthcare to Turkayamjal â€” Opening June 5th</span>
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:hospital-building" data-width="16"></span> 100 Bed Capacity</span>
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:ambulance" data-width="16"></span> 24Ã—7 Emergency &amp; Trauma Care</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:bullhorn-outline" data-width="16"></span> Bringing Advanced Healthcare to Turkayamjal â€” Opening June 5th</span>
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:hospital-building" data-width="16"></span> 100 Bed Capacity</span>
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:ambulance" data-width="16"></span> 24Ã—7 Emergency &amp; Trauma Care</span>
+    </div>
+  </div>
+  <header id="mainHeader" class="fixed top-0 left-0 w-full z-40 transition-all duration-500" style="top:36px;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 md:h-20 relative">
+            <a href="index.html" class="flex items-center shrink-0">
+        <img src="header_logo.png" alt="TARA Hospital" class="logo-normal h-[48px] md:h-[58px] w-auto object-contain">
+        <img src="sticky_logo_header.png" alt="TARA Hospital" class="logo-sticky h-[48px] md:h-[58px] w-auto object-contain">
+      </a>
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="index.html#about" class="nav-link text-sm font-medium text-white/90 hover:text-white px-3 py-2 rounded-lg transition-colors">About</a>
+        <div class="group px-3 py-2">
+          <a href="index.html#services" class="nav-link text-sm font-medium text-white px-3 py-2 rounded-lg transition-colors border-b-2 border-tara-secondary flex items-center gap-1">Treatments <span class="iconify" data-icon="mdi:chevron-down"></span></a>
+                    <div class="mega-menu">
+            <div class="max-w-7xl mx-auto px-8 py-10 text-slate-800 text-left">
+              <div class="grid grid-cols-3 gap-x-12 gap-y-2">
+                <!-- Column 1 -->
+                <div class="space-y-1">
+                  <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 px-3">Primary Care</h4>
+                  <a href="neonatology.html" class="mega-link">
+                    <span class="icon"><span class="iconify" data-icon="mdi:baby-face" data-width="20"></span></span>
+                    <div>
+                      <div class="text-sm font-bold text-slate-900">Neonatology</div>
+                      <div class="text-[11px] text-slate-500">Newborn & NICU care</div>
+                    </div>
+                  </a>
+                  <a href="paediatric-surgery.html" class="mega-link">
+                    <span class="icon"><span class="iconify" data-icon="mdi:baby-carriage" data-width="20"></span></span>
+                    <div>
+                      <div class="text-sm font-bold text-slate-900">Paediatric Surgery</div>
+                      <div class="text-[11px] text-slate-500">Expert surgery for kids</div>
+                    </div>
+                  </a>
+                  <a href="obstetrics.html" class="mega-link">
+                    <span class="icon"><span class="iconify" data-icon="mdi:mother-heart" data-width="20"></span></span>
+                    <div>
+                      <div class="text-sm font-bold text-slate-900">Obstetrics</div>
+                      <div class="text-[11px] text-slate-500">Women's health & maternity</div>
+                    </div>
+                  </a>
+                  <a href="internal-medicine.html" class="mega-link">
+                    <span class="icon"><span class="iconify" data-icon="mdi:pill" data-width="20"></span></span>
+                    <div>
+                      <div class="text-sm font-bold text-slate-900">Internal Medicine</div>
+                      <div class="text-[11px] text-slate-500">Comprehensive adult care</div>
+                    </div>
+                  </a>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="space-y-1">
+                  <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 px-3">Specialities</h4>
+                  <a href="cardiology.html" class="mega-link">
+                    <span class="icon"><span class="iconify" data-icon="mdi:heart-pulse" data-width="20"></span></span>
+                    <div>
+                      <div class="text-sm font-bold text-slate-900">Cardiology</div>
+                      <div class="text-[11px] text-slate-500">Heart care & diagnostics</div>
+                    </div>
+                  </a>
+                  <a href="neurology.html" class="mega-link">
+                    <span class="icon"><span class="iconify" data-icon="mdi:brain" data-width="20"></span></span>
+                    <div>
+                      <div class="text-sm font-bold text-slate-900">Neurology</div>
+                      <div class="text-[11px] text-slate-500">Brain & nervous system</div>
+                    </div>
+                  </a>
+                  <a href="orthopaedics.html" class="mega-link">
+                    <span class="icon"><span class="iconify" data-icon="mdi:bone" data-width="20"></span></span>
+                    <div>
+                      <div class="text-sm font-bold text-slate-900">Orthopaedics</div>
+                      <div class="text-[11px] text-slate-500">Bone & joint specialists</div>
+                    </div>
+                  </a>
+                  <a href="nephrology.html" class="mega-link">
+                    <span class="icon"><span class="iconify" data-icon="mdi:water" data-width="20"></span></span>
+                    <div>
+                      <div class="text-sm font-bold text-slate-900">Nephrology</div>
+                      <div class="text-[11px] text-slate-500">Kidney & renal care</div>
+                    </div>
+                  </a>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="space-y-1">
+                  <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 px-3">Expert Care</h4>
+                  <a href="pulmonology.html" class="mega-link">
+                    <span class="icon"><span class="iconify" data-icon="mdi:lungs" data-width="20"></span></span>
+                    <div>
+                      <div class="text-sm font-bold text-slate-900">Pulmonology</div>
+                      <div class="text-[11px] text-slate-500">Lung & respiratory care</div>
+                    </div>
+                  </a>
+                  <a href="critical-care.html" class="mega-link">
+                    <span class="icon"><span class="iconify" data-icon="mdi:heart-plus" data-width="20"></span></span>
+                    <div>
+                      <div class="text-sm font-bold text-slate-900">Critical Care (ICU)</div>
+                      <div class="text-[11px] text-slate-500">24/7 Intensive monitoring</div>
+                    </div>
+                  </a>
+                  <a href="emergency.html" class="mega-link">
+                    <span class="icon"><span class="iconify" data-icon="mdi:ambulance" data-width="20"></span></span>
+                    <div>
+                      <div class="text-sm font-bold text-slate-900">Emergency & Trauma</div>
+                      <div class="text-[11px] text-slate-500">Immediate critical assistance</div>
+                    </div>
+                  </a>
+                  <a href="general-surgery.html" class="mega-link">
+                    <span class="icon"><span class="iconify" data-icon="mdi:medical-bag" data-width="20"></span></span>
+                    <div>
+                      <div class="text-sm font-bold text-slate-900">General Surgery</div>
+                      <div class="text-[11px] text-slate-500">Advanced surgical procedures</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+        <a href="index.html#team" class="nav-link text-sm font-medium text-white/90 hover:text-white px-3 py-2 rounded-lg transition-colors">Our Specialists</a>
+        <a href="index.html#infrastructure" class="nav-link text-sm font-medium text-white/90 hover:text-white px-3 py-2 rounded-lg transition-colors">Infrastructure</a>
+        <a href="index.html#contact" class="nav-link text-sm font-medium text-white/90 hover:text-white px-3 py-2 rounded-lg transition-colors">Contact</a>
+      </nav>
+      <a href="appointment.html" class="header-cta hidden md:inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white text-sm font-medium px-5 py-2.5 rounded-full transition-all border border-white/20"><span class="iconify" data-icon="mdi:calendar-check" data-width="18"></span> Book Appointment</a>
+      <button id="menuToggle" class="lg:hidden text-white p-2"><span class="iconify" data-icon="mdi:menu" data-width="28"></span></button>
+    </div>
+  </header>
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-0 z-50 bg-tara-dark text-white">
+    <div class="flex items-center justify-between px-6 h-16">
+      <img src="header_logo.png" alt="TARA Hospital" class="h-10 w-auto object-contain"><button id="menuClose" class="text-white p-2"><span class="iconify" data-icon="mdi:close" data-width="28"></span></button></div>
+            <nav class="flex flex-col items-center justify-center gap-6 h-[calc(100%-64px)] overflow-y-auto pt-10 pb-10">
+      <a href="index.html#about" class="mobile-link text-2xl font-display text-white/90">About</a>
+      <div class="w-full flex flex-col items-center">
+        <button onclick="toggleMobileTreatments()" class="text-2xl font-display text-white/90 hover:text-tara-secondary flex items-center gap-2">
+          Treatments <span class="iconify" data-icon="mdi:plus" id="treatPlus"></span>
+        </button>
+        <div id="mobileTreatments" class="mobile-sub-menu">
+          <a href="neonatology.html" class="text-lg text-white/60 py-2">Neonatology</a>
+          <a href="paediatric-surgery.html" class="text-lg text-white/60 py-2">Paediatric Surgery</a>
+          <a href="obstetrics.html" class="text-lg text-white/60 py-2">Obstetrics</a>
+          <a href="internal-medicine.html" class="text-lg text-white/60 py-2">Internal Medicine</a>
+          <a href="cardiology.html" class="text-lg text-white/60 py-2">Cardiology</a>
+          <a href="neurology.html" class="text-lg text-white/60 py-2">Neurology</a>
+          <a href="orthopaedics.html" class="text-lg text-white/60 py-2">Orthopaedics</a>
+          <a href="nephrology.html" class="text-lg text-white/60 py-2">Nephrology</a>
+          <a href="pulmonology.html" class="text-lg text-white/60 py-2">Pulmonology</a>
+          <a href="critical-care.html" class="text-lg text-white/60 py-2">Critical Care</a>
+          <a href="emergency.html" class="text-lg text-white/60 py-2">Emergency & Trauma</a>
+          <a href="general-surgery.html" class="text-lg text-white/60 py-2">General Surgery</a>
+          <a href="index.html#services" class="mobile-link text-lg text-tara-secondary py-2 font-bold underline">View All</a>
+        </div>
+      </div>
+      
+      
+      <a href="index.html#team" class="mobile-link text-2xl font-display text-white/90">Our Specialists</a>
+      <a href="index.html#infrastructure" class="mobile-link text-2xl font-display text-white/90">Infrastructure</a>
+      <a href="index.html#contact" class="mobile-link text-2xl font-display text-white/90">Contact</a>
+      <a href="appointment.html" class="mt-4 bg-tara-secondary text-white px-8 py-3 rounded-full font-medium text-lg border-b-2 border-white/20">Book Appointment</a>
+    </nav>
+  </div>
+  <section class="hero-banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 text-white">
+      <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-4">Emergency & Trauma</h1>
+      <p class="text-white/80 text-lg max-w-2xl mx-auto">Ready 24/7 to handle critical medical emergencies with a dedicated trauma care team.</p>
+    </div>
+  </section>
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal"><img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&h=600&fit=crop&q=80" alt="Emergency Care" class="rounded-[3rem] shadow-2xl"></div>
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2 bg-red-100 text-red-600 rounded-full px-4 py-1.5 mb-6 text-xs font-bold uppercase tracking-widest"><span class="iconify" data-icon="mdi:ambulance"></span> 24/7 Response</div>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 mb-6">Life-Saving <span class="text-red-600">Critical Care</span></h2>
+          <p class="text-slate-600 text-lg leading-relaxed mb-8">Our emergency department is staffed by experienced trauma surgeons and intensivists who are trained to provide immediate care during the 'golden hour'.</p>
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div class="feature-card p-6 bg-slate-50 rounded-2xl border border-slate-100"><h4 class="font-bold text-red-600 mb-2">Emergency OT</h4><p class="text-sm text-slate-500">Dedicated operation theater for immediate surgical interventions.</p></div>
+            <div class="feature-card p-6 bg-slate-50 rounded-2xl border border-slate-100"><h4 class="font-bold text-red-600 mb-2">Trauma Team</h4><p class="text-sm text-slate-500">Multi-disciplinary team for managing complex injury cases.</p></div>
+            <div class="feature-card p-6 bg-slate-50 rounded-2xl border border-slate-100"><h4 class="font-bold text-red-600 mb-2">Ambulance Service</h4><p class="text-sm text-slate-500">Advanced life support ambulances equipped for transport.</p></div>
+            <div class="feature-card p-6 bg-slate-50 rounded-2xl border border-slate-100"><h4 class="font-bold text-red-600 mb-2">Triage Protocol</h4><p class="text-sm text-slate-500">Efficient assessment system to prioritize critical patients.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- TRAUMA SERVICES -->
+  <section class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 mb-4">Our Emergency Services</h2>
+        <p class="text-slate-600 max-w-2xl mx-auto">Providing advanced trauma care and immediate stabilization for all medical and surgical emergencies.</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all reveal">
+          <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-6">
+            <span class="iconify" data-icon="mdi:lightning-bolt" data-width="24"></span>
+          </div>
+          <h4 class="font-bold text-slate-900 mb-3">Stroke Protocol</h4>
+          <p class="text-sm text-slate-500 leading-relaxed">Immediate thrombolysis and advanced neuro-intervention for stroke patients.</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all reveal">
+          <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-6">
+            <span class="iconify" data-icon="mdi:heart-pulse" data-width="24"></span>
+          </div>
+          <h4 class="font-bold text-slate-900 mb-3">Cardiac Arrest</h4>
+          <p class="text-sm text-slate-500 leading-relaxed">Advanced life support (ACLS) and immediate primary angioplasty (PCI).</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all reveal">
+          <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-6">
+            <span class="iconify" data-icon="mdi:mother-heart" data-width="24"></span>
+          </div>
+          <h4 class="font-bold text-slate-900 mb-3">Obstetric ER</h4>
+          <p class="text-sm text-slate-500 leading-relaxed">24/7 emergency management for maternity and gynaecological crises.</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all reveal">
+          <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-6">
+            <span class="iconify" data-icon="mdi:baby" data-width="24"></span>
+          </div>
+          <h4 class="font-bold text-slate-900 mb-3">Paediatric ER</h4>
+          <p class="text-sm text-slate-500 leading-relaxed">Specialized emergency care for infants and children with expert support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="py-24 bg-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="order-2 lg:order-1 reveal">
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 mb-6">Ready for the <br><span class="text-red-600">Unexpected</span></h2>
+          <div class="space-y-8">
+            <div class="flex gap-5">
+              <div class="shrink-0 w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center shadow-lg shadow-red-600/10">
+                <span class="iconify" data-icon="mdi:clock-fast" data-width="28"></span>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 mb-1 text-lg">Fastest Triage</h4>
+                <p class="text-slate-500 leading-relaxed">Our standardized triage ensures critical patients are seen within seconds.</p>
+              </div>
+            </div>
+            <div class="flex gap-5">
+              <div class="shrink-0 w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center shadow-lg shadow-red-600/10">
+                <span class="iconify" data-icon="mdi:doctor" data-width="28"></span>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 mb-1 text-lg">ER Specialists</h4>
+                <p class="text-slate-500 leading-relaxed">Dedicated emergency physicians and intensivists on-site 24 hours a day.</p>
+              </div>
+            </div>
+            <div class="flex gap-5">
+              <div class="shrink-0 w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center shadow-lg shadow-red-600/10">
+                <span class="iconify" data-icon="mdi:shield-check" data-width="28"></span>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 mb-1 text-lg">Integrated Care</h4>
+                <p class="text-slate-500 leading-relaxed">Seamless transfer to ICU, OT, or cath-lab for immediate definitive treatment.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="order-1 lg:order-2 relative reveal">
+          <div class="absolute -inset-4 bg-red-600/5 rounded-[4rem] -rotate-2"></div>
+          <img src="https://images.unsplash.com/photo-1583324113626-70df0f4deaab?w=800&q=80" alt="Emergency Trauma Care" class="relative rounded-[3rem] shadow-2xl z-10">
+          <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-3xl shadow-xl z-20 border border-slate-100 hidden sm:block">
+            <div class="text-4xl font-bold text-red-600 mb-1">Golden Hour</div>
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">Saving Lives Every Minute</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="py-20 bg-slate-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+        <p class="text-slate-600">Common questions about emergency care and trauma services.</p>
+      </div>
+
+      <div class="space-y-4 reveal">
+        <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+          <button class="w-full px-8 py-6 text-left flex items-center justify-between hover:bg-slate-50 transition-all">
+            <span class="font-bold text-slate-800">What information should I have ready when calling an ambulance?</span>
+            <span class="iconify text-red-600" data-icon="mdi:chevron-down" data-width="24"></span>
+          </button>
+          <div class="px-8 pb-6 text-slate-600 text-sm leading-relaxed">
+            Please provide the exact location, the nature of the emergency, the number of people involved, and any visible symptoms of the patient.
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+          <button class="w-full px-8 py-6 text-left flex items-center justify-between hover:bg-slate-50 transition-all">
+            <span class="font-bold text-slate-800">Is the emergency department open on holidays?</span>
+            <span class="iconify text-red-600" data-icon="mdi:chevron-down" data-width="24"></span>
+          </button>
+          <div class="px-8 pb-6 text-slate-600 text-sm leading-relaxed">
+            Yes, our emergency and trauma services are open 24/7, 365 days a year, including all public holidays and festivals.
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+          <button class="w-full px-8 py-6 text-left flex items-center justify-between hover:bg-slate-50 transition-all">
+            <span class="font-bold text-slate-800">What is triage?</span>
+            <span class="iconify text-red-600" data-icon="mdi:chevron-down" data-width="24"></span>
+          </button>
+          <div class="px-8 pb-6 text-slate-600 text-sm leading-relaxed">
+            Triage is the process of determining the priority of patients' treatments based on the severity of their condition. This ensures that life-threatening cases are treated first.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-red-700 text-white text-center">
+    <div class="max-w-4xl mx-auto px-4"><h3 class="font-display text-3xl font-bold mb-6">Emergency Helpline</h3><p class="text-white/90 mb-8 text-2xl font-bold tracking-widest">CALL: 040-0123 4567</p><p class="text-white/70 mb-8">We are available 24 hours a day, 365 days a year.</p></div>
+  </section>
+  <footer class="bg-tara-dark pt-10 pb-10 text-white text-center text-white/40 text-xs"><div class="max-w-7xl mx-auto px-4 space-y-1"><p>&copy; 2025 TARA Multispeciality & Children's Hospital. All rights reserved.</p><p>Designed & Developed by <a href="https://brandrevv.com/" target="_blank" class="text-tara-secondary/80 hover:text-tara-secondary transition-all font-medium">Brandrevv</a></p></div></footer>
+  <script>
+    const header = document.getElementById('mainHeader');
+    const topbar = document.getElementById('topbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) { header.classList.add('header-solid'); header.style.top = '0'; topbar.style.transform = 'translateY(-100%)'; }
+      else { header.classList.remove('header-solid'); header.style.top = '36px'; topbar.style.transform = 'translateY(0)'; }
+    });
+    const menuToggle = document.getElementById('menuToggle');
+    const menuClose = document.getElementById('menuClose');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => { mobileMenu.classList.add('open'); document.body.style.overflow = 'hidden'; });
+    menuClose.addEventListener('click', () => { mobileMenu.classList.remove('open'); document.body.style.overflow = ''; });
+    function toggleMobileTreatments() { const menu = document.getElementById('mobileTreatments'); const icon = document.getElementById('treatPlus'); const isActive = menu.classList.toggle('active'); icon.setAttribute('data-icon', isActive ? 'mdi:minus' : 'mdi:plus'); }
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } }); }, { threshold: 0.1 });
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
